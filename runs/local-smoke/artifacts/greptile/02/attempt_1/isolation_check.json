@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "provider": "greptile",
+  "case_id": "02",
+  "context": "code-only",
+  "patched_files": [
+    "reports.py"
+  ],
+  "evidence_included": false,
+  "other_providers_excluded": [
+    "proofline",
+    "coderabbit",
+    "template-free-reviewer"
+  ],
+  "violations": []
+}

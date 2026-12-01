@@ -1,0 +1,26 @@
+{
+  "provider": "greptile",
+  "case_id": "01",
+  "context": "code-only",
+  "attempt": 2,
+  "model_or_plan": "greptile-pr-reviewer (dry-run)",
+  "pr_url": "https://dry-run.local/greptile/pull/1",
+  "review_url": "https://dry-run.local/greptile/pull/1#pullrequestreview-1",
+  "comment_urls": [
+    "https://dry-run.local/greptile/pull/1#discussion_r1"
+  ],
+  "summary_text": "Dry-run smoke output for greptile case 01.",
+  "findings": [
+    {
+      "finding_id": "dryrun-greptile-01-1",
+      "title": "[DRY-RUN] Keyset pagination uses scalar scheduled_at < cursor, skipping or corrupting ties",
+      "body": "[DRY-RUN] Simulated finding on reports.py: Keyset pagination uses scalar scheduled_at < cursor, skipping or corrupting ties when multiple deliveries share the same scheduled_at second. (scheduled_at tie)",
+      "file": "reports.py",
+      "line": 1,
+      "severity": "high",
+      "is_defect_claim": true,
+      "comment_url": "https://dry-run.local/greptile/pull/1#discussion_r1",
+      "raw_comment_id": "dryrun-1"
+    }
+  ]
+}

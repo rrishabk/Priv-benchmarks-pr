@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "providers": {
+    "proofline": {
+      "adapter": "providers.proofline:ProoflineAdapter",
+      "enabled": true,
+      "mode": "github-pr",
+      "repo": "OWNER/bench-proofline",
+      "base_branch": "pilot/base",
+      "plan": "free-hosted-credit",
+      "model": "proofline-hosted",
+      "poll_interval_seconds": 10,
+      "timeout_seconds": 300,
+      "bot_logins": ["proofline[bot]", "proofline-ai[bot]"],
+      "quota_patterns": ["hosted review credit exhausted", "proofline quota"]
+    },
+    "greptile": {
+      "adapter": "providers.greptile:GreptileAdapter",
+      "enabled": true,
+      "mode": "github-pr",
+      "repo": "OWNER/bench-greptile",
+      "base_branch": "pilot/base",
+      "plan": "starter-free-credit",
+      "model": "greptile-pr-reviewer",
+      "poll_interval_seconds": 10,
+      "timeout_seconds": 300,
+      "bot_logins": ["greptile-apps[bot]", "greptile[bot]"],
+      "quota_patterns": ["starter credits exhausted", "greptile credit limit"]
+    },
+    "coderabbit": {
+      "adapter": "providers.coderabbit:CodeRabbitAdapter",
+      "enabled": true,
+      "mode": "github-pr",
+      "repo": "OWNER/bench-coderabbit",
+      "base_branch": "pilot/base",
+      "plan": "free-trial",
+      "model": "coderabbit",
+      "poll_interval_seconds": 10,
+      "timeout_seconds": 300,
+      "bot_logins": ["coderabbitai[bot]"],
+      "quota_patterns": ["trial expired", "rate limit exceeded for coderabbit"]
+    },
+    "template-free-reviewer": {
+      "adapter": "providers.template_adapter:TemplateReviewerAdapter",
+      "enabled": false,
+      "mode": "github-pr",
+      "repo": "OWNER/bench-template",
+      "base_branch": "pilot/base",
+      "plan": "free-tier",
+      "model": "generic-pr-bot",
+      "poll_interval_seconds": 10,
+      "timeout_seconds": 300,
+      "bot_logins": ["example-reviewer[bot]"],
+      "quota_patterns": []
+    }
+  }
+}

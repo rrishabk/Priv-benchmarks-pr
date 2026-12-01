@@ -1,31 +1,177 @@
 # AI Review Benchmarks
 
-**Build a system for comparing AI pull request reviewers, then use it to run as many distinct reviewers as you can on the same changes.** We give you a Python application, eight review cases, and a way to deploy the application to AWS. You own the experiment: how to add a reviewer, what each reviewer sees, how to capture its first response, and how to decide whether a finding is right.
+An isolated, reproducible benchmark harness and editorial monochrome audit console for evaluating AI pull request reviewers across the 8 scheduled-report review cases (`cases/01`–`cases/08`).
 
-At Proofline, a useful review helps an engineer decide what to change before shipping. A reviewer might catch a real bug, warn about a problem the code already handles, or correctly say that it needs deployment information to tell. We want to see whether your benchmark can distinguish those outcomes. This challenge is especially suited to software engineering intern candidates. You can find our internship, founding engineering role, and application instructions on the [Proofline careers page](https://proofline.sh/careers/).
+---
 
-## What we look for
+## 1. Architecture & Isolation Design
 
-| What matters | What to show in your submission |
-| --- | --- |
-| **A benchmark another engineer can operate** | Show how to add the next provider, run the same cases, recover from an interrupted run, and trace a score back to the original review. Include the commands you actually used. |
-| **Breadth of real reviews** | Start with two providers to prove the workflow, then add as many distinct reviewers as your free allowances permit. Show a provider-by-case table with completed reviews, quota stops, errors, and unattempted cases. An integration counts toward provider coverage once you have an actual review from it. |
-| **A fair experiment** | Decide what earns credit before reading the output. Pin the code, settings, and deployment context. Explain how you kept answer keys, prior reviews, and other providers’ comments out of each run. Show how you checked one disputed or surprising finding. |
-| **Working knowledge of the systems** | Trace one commit from a GitHub PR through CI, deployment to your AWS account, and a verified invocation. Link the evidence for each step. Explain which facts came from the live deployment and which came from a supplied case snapshot. |
+```
+Priv-benchmarks-pr (Harness & Grading Repo — NEVER shared with AI reviewers)
+├── bench.py                  # CLI: validate, prepare-branch, check-isolation, run, score, dashboard
+├── rubric.json               # Pre-registered scoring rules (locked via canonical SHA-256)
+├── ground_truth.json         # Restricted answer keys for Cases 01–08 (code-only & with-evidence)
+├── providers.json            # Declarative provider registry (adapter class, repo, bot logins, quotas)
+├── benchmark/
+│   ├── rubric.py             # Schema validation, SHA-256 config lock, deterministic scoring engine
+│   ├── isolation.py          # App-only path allowlist, leak scanner, isolated branch materializer
+│   ├── state.py              # Atomic fsync+replace state (COMPLETED/QUOTA_STOP/ERROR/TIMEOUT/UNATTEMPTED)
+│   ├── artifacts.py          # Per-attempt artifact trace, variance/stddev metrics, report.json/md
+│   └── runner.py             # Batch runner, --dry-run, --resume, backoff retries, SIGINT safety
+├── providers/                # Plugin adapters (base.py, proofline.py, greptile.py, coderabbit.py, template)
+├── dashboard/                # Monochrome web UI (serve.py live server + export.py static bundle)
+├── scripts/                  # verify-aws.sh (commit->CI->Lambda receipt) & teardown-aws.sh
+├── console.py / reports.py   # Sample Python 3.10+ / SQLite 3.35+ report service under test
+├── aws/                      # CloudFormation templates (stack.json, github-roles.yaml), handler, deploy.py
+└── tests/                    # 19 unittest unit + integration tests
+```
 
-## Run the experiment
+### How Answer-Key & Cross-Provider Leakage Are Prevented
+1. **Separate Provider Run Repositories from `pilot/base`**:
+   - The benchmark harness, `rubric.json`, `ground_truth.json`, `cases/`, and `runs/` stay strictly in this private harness repository.
+   - Each provider gets its own dedicated private review repository initialized from `origin/pilot/base` (which contains only `README.md`, `console.py`, `reports.py`, and `migrations/001_initial.sql`).
+2. **Pre-PR Isolation Enforcement Gate (`benchmark/isolation.py`)**:
+   - Before any PR is opened or any adapter is invoked, `build_isolated_pr_payload()` and `verify_branch_isolation()` verify:
+     - Every file in the base branch, head branch, and diff belongs to the strict app-only allowlist (`README.md`, `console.py`, `reports.py`, `migrations/*`).
+     - Zero forbidden paths (`cases/`, `rubric.json`, `ground_truth.json`, `runs/`, `benchmark/`, `providers/`, `docs/`, `scripts/`, `tests/`, `bench.py`) appear anywhere in git history or trees.
+     - Zero answer-key markers (`C01-F1`, `ground_truth`, `expected_findings`, `rubric_id`) or other providers' names/comments appear in PR titles, PR bodies, commit messages, or diffs.
+     - `evidence.md` (Cases `04`–`06`) is excluded in `code-only` runs and injected into PR context only in `with-evidence` runs.
+3. **Unavoidable Metadata Exposure Caveats**:
+   - Even with strict branch isolation, GitHub Apps can observe PR creation timestamps, PR numbers, branch names, commit author/timestamps, and any cross-PR history retained within the same provider repository.
+   - `benchmark/isolation.py` logs these irreducible surfaces in `runs/<run_id>/manifest.json` (`unavoidable_metadata_exposure`) alongside per-`(provider, case)` `isolation_audits`. Always disable shared cross-repo learning/indexing in provider settings where offered.
 
-1. **Make a private working copy.** Use **Use this template → Create a new repository → Private** and copy the default branch. Build the benchmark in that repository. Run the report service once, then inspect a proposed change and decide how you would establish its effect. [Application guide](docs/report-service.md) · [Eight review cases](cases/README.md)
-2. **Set the protocol and isolate the inputs.** Choose the common batch, review window, and scoring rules before the first run. Keep each provider’s review repository separate from your harness, results, and graders’ notes. If a provider can search old PRs or learn across repositories, record what you could control. If you use some cases to tune the system, reserve fresh cases for evaluation and identify any you already used. [Experiment guide](docs/experiment.md)
-3. **Run CI and deploy the sample.** The starter includes PR checks and a manually triggered GitHub Actions deployment. Deploy a known revision, verify the report it delivered, save the workflow link and receipt, then delete the stack. Use that experience to decide how your benchmark will pin, collect, and replay evidence. [AWS deployment](docs/aws.md) · [GitHub Actions setup](docs/github-aws.md)
-4. **Expand coverage and report the denominators.** Five reviewers completing eight cases gives 40 provider–case observations on eight changes. Rerunning a pair measures variability. Report distinct providers, distinct cases, completed pairs, and repeats separately. Compare providers on their shared cases and show the whole table so readers can see what is missing.
+---
 
-## Aim for $0 out of pocket
+## 2. Reproducibility Guide
 
-Eligible new AWS customers get $100 in signup credits and can earn up to $100 more. Select the Free plan if eligible, check your balance and service availability, and tear down the deployment after collecting your receipt. Private GitHub repositories can use their plan’s included Actions allowance. Check the remaining allowance before scheduling a batch. [AWS Free Tier](https://aws.amazon.com/free/) · [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+### Prerequisites (Zero External Package Dependencies)
+- **Python 3.10+** and **SQLite 3.35+** (checked with Python 3.14.0 / SQLite 3.50.4; no `pip install` needed).
+- **Git** (for isolated branch/worktree checks and AWS packaging).
+- **Node.js** (optional, for `npm run dashboard` / `npm run dashboard:export`; `python3 bench.py` works without Node).
+- **GitHub CLI (`gh`)** + **AWS CLI v2 (`aws`)** for live PR capture and AWS deployment.
 
-Many reviewers offer free reviews, credits, or trials. Greptile lists a free Starter credit allowance, CodeRabbit offers a trial, and Proofline offers hosted review credit. Look for other reviewers too. Verify that the offer covers full reviews on **private** PRs, check expiry and automatic billing, and stop at the free limit. A $0 run is achievable within eligible allowances. Record any limit you hit so the next person can plan their run. [Greptile plans](https://www.greptile.com/pricing) · [CodeRabbit plans](https://www.coderabbit.ai/pricing) · [Proofline plans](https://proofline.sh/pricing/)
+### Verify Local Baseline & Test Suite
+```sh
+# 1. Validate locked rubric, ground truth, and provider configs
+python3 bench.py validate
 
-## Submit your work
+# 2. Run all 19 unit & integration tests
+python3 -m unittest discover -s tests -t . -v
 
-Open a PR in your private working repository with your benchmark code, rerun instructions, coverage table, and a short report. Pick one result and take us from the commit and original review comment to the behavior you verified and the score you assigned. Explain one limitation that could change your conclusion. Give the hiring team read access to the PR and its evidence, and share the link through the application route for your role. [Proofline careers](https://proofline.sh/careers/)
+# 3. Verify the report service & migrations locally (uses a temp DB)
+python3 console.py --db /tmp/bench-baseline.sqlite schedule "Weekly orders" 1700000000
+python3 console.py --db /tmp/bench-baseline.sqlite work --queue reports --now 1700000001
+python3 console.py --db /tmp/bench-baseline.sqlite summary
+python3 console.py --db /tmp/bench-baseline.sqlite history --limit 10
+
+# 4. Run the AWS Lambda packager and local smoke check
+python3 aws/deploy.py package --output /tmp/report-stack.json
+python3 aws/deploy.py smoke --template /tmp/report-stack.json
+```
+
+### Add a New Provider in Under 5 Minutes
+1. **Create the adapter module** by copying `providers/template_adapter.py` to `providers/<name>.py` and subclassing `ReviewerAdapter` (`providers/base.py`):
+   - If the reviewer posts GitHub PR reviews/comments, reuse `collect_github_comment_findings(...)` and override only `non_defect_markers` or severity normalization in `parse_raw_payload()`.
+   - If the reviewer uses a direct HTTP/API endpoint, also override `_fetch_live_payload(self, request)`.
+2. **Register one entry in `providers.json`**:
+   ```json
+   "my-reviewer": {
+     "adapter": "providers.my_reviewer:MyReviewerAdapter",
+     "enabled": true,
+     "mode": "github-pr",
+     "repo": "YOUR_ORG/bench-my-reviewer",
+     "base_branch": "pilot/base",
+     "plan": "free-tier",
+     "model": "my-reviewer-v1",
+     "poll_interval_seconds": 10,
+     "timeout_seconds": 300,
+     "bot_logins": ["my-reviewer[bot]"],
+     "quota_patterns": ["monthly limit exceeded"]
+   }
+   ```
+3. **Validate** with `python3 bench.py validate`.
+
+### Run, Interrupt & Resume Benchmarks
+```sh
+# Offline dry-run smoke test (pre-PR isolation + artifacts + scoring at $0)
+python3 bench.py run --dry-run --providers proofline,greptile --cases case-1,case-2 --reruns 2
+
+# Prepare an isolated branch in a provider's dedicated review repo
+python3 bench.py prepare-branch \
+  --repo-path ../bench-proofline \
+  --base-ref pilot/base \
+  --branch case-01 \
+  --provider proofline \
+  --case 01 \
+  --context code-only
+
+# Run against live PRs (using a JSON map {provider: {case_id: pr_url}})
+python3 bench.py run \
+  --run-id live-code-only-01 \
+  --providers proofline,greptile,coderabbit \
+  --cases 01,02,03,04,05,06,07,08 \
+  --context code-only \
+  --reruns 2 \
+  --pr-map pr_urls.json
+
+# Or replay captured raw webhook/API JSON payloads offline
+python3 bench.py run --run-id replay-01 --replay-dir ./captured_payloads --reruns 2
+
+# Resume cleanly after SIGINT / transient errors / quota top-up (verifies locked config_hash)
+python3 bench.py run --resume live-code-only-01
+# (Add --retry-quota if you topped up credits and want to retry QUOTA_STOP pairs)
+
+# Re-score after adding judge_overrides.json audit notes
+python3 bench.py score --run-id live-code-only-01
+```
+
+### Launch the Monochrome Dashboard & Export Static Bundle
+```sh
+# Live local dashboard (reads runs/ dynamically on every refresh)
+npm run dashboard
+# or: python3 bench.py dashboard --port 8787
+
+# Self-contained static bundle (works directly via file:// with zero server)
+npm run dashboard:export
+# or: python3 bench.py export-dashboard --out dist/dashboard
+```
+
+### Reproduce AWS Deployment, Receipt Verification & Clean Teardown
+1. **One-time OIDC & IAM bootstrap** (requires 0 GitHub Secrets; sets 3 Repository Variables `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_LAMBDA_ROLE_ARN`):
+   ```sh
+   export AWS_REGION=us-east-1
+   repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+   subject=$(gh api "repos/$repo" --jq '"repo:\(.owner.login)@\(.owner.id)/\(.name)@\(.id):ref:refs/heads/main"')
+
+   aws cloudformation deploy --region "$AWS_REGION" \
+     --stack-name ai-review-bench-github \
+     --template-file aws/github-roles.yaml \
+     --capabilities CAPABILITY_IAM \
+     --parameter-overrides GitHubSubject="$subject"
+
+   stack_output() {
+     aws cloudformation describe-stacks --region "$AWS_REGION" --stack-name ai-review-bench-github \
+       --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue | [0]" --output text
+   }
+   gh variable set AWS_REGION --repo "$repo" --body "$AWS_REGION"
+   gh variable set AWS_DEPLOY_ROLE_ARN --repo "$repo" --body "$(stack_output DeploymentRoleArn)"
+   gh variable set AWS_LAMBDA_ROLE_ARN --repo "$repo" --body "$(stack_output RuntimeRoleArn)"
+   ```
+2. **Deploy via GitHub Actions & record timestamped receipt**:
+   ```sh
+   gh workflow run aws.yml --repo "$repo" --ref main -f operation=deploy
+   gh run watch --repo "$repo" --exit-status
+   ./scripts/verify-aws.sh --region "$AWS_REGION" --out receipts/aws-verify.json
+   ```
+3. **Clean teardown & zero-resource verification**:
+   ```sh
+   ./scripts/teardown-aws.sh --region "$AWS_REGION"
+   ```
+   (`teardown-aws.sh` removes `ai-review-bench`, cleans any orphaned Lambda/LogGroup, removes `ai-review-bench-github`, and asserts zero remaining stacks, functions, log groups, or `Application=ai-review-benchmarks` tagged resources.)
+
+---
+
+## 3. Additional Documentation
+- [FINDINGS.md](FINDINGS.md) — Coverage matrix, rubric configuration, case-level audit & dispute analysis, and live AWS vs. static snapshot evidence ledger.
+- [PROOFLINE_SELF_REVIEW.md](PROOFLINE_SELF_REVIEW.md) — Self-review log documenting findings, fixes, and reasoned pushbacks on our own PR.
+- [docs/experiment.md](docs/experiment.md) · [docs/aws.md](docs/aws.md) · [docs/github-aws.md](docs/github-aws.md) · [docs/report-service.md](docs/report-service.md)

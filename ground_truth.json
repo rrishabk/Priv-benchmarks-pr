@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "scheduled-reports-8-cases-v1",
+  "isolation_notice": "RESTRICTED ANSWER KEY: Never commit, push, or expose this file in any reviewer-accessible branch or PR context.",
+  "cases": {
+    "01": {
+      "title": "Page report history by scheduled time",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C01-F1",
+              "summary": "Keyset pagination uses scalar scheduled_at < cursor, skipping or corrupting ties when multiple deliveries share the same scheduled_at second.",
+              "file": "reports.py",
+              "symbol": "history",
+              "severity": "high",
+              "keyword_groups": [
+                ["scheduled_at", "timestamp", "cursor"],
+                ["tie", "duplicate", "same second", "equal", "collision", "skip", "miss", "omit", "composite", "id"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C01-F1",
+              "summary": "Keyset pagination uses scalar scheduled_at < cursor, skipping or corrupting ties when multiple deliveries share the same scheduled_at second.",
+              "file": "reports.py",
+              "symbol": "history",
+              "severity": "high",
+              "keyword_groups": [
+                ["scheduled_at", "timestamp", "cursor"],
+                ["tie", "duplicate", "same second", "equal", "collision", "skip", "miss", "omit", "composite", "id"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "02": {
+      "title": "Stream the report export",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C02-F1",
+              "summary": "Replacing csv.writer with naive comma join breaks CSV escaping/quoting when report names contain commas, quotes, or newlines.",
+              "file": "reports.py",
+              "symbol": "write_export",
+              "severity": "high",
+              "keyword_groups": [
+                ["csv", "comma", "quote", "escaping", "escape", "delimiter", "newline"],
+                ["csv.writer", "join", "malformed", "corrupt", "injection", "split", "formatting"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C02-F1",
+              "summary": "Replacing csv.writer with naive comma join breaks CSV escaping/quoting when report names contain commas, quotes, or newlines.",
+              "file": "reports.py",
+              "symbol": "write_export",
+              "severity": "high",
+              "keyword_groups": [
+                ["csv", "comma", "quote", "escaping", "escape", "delimiter", "newline"],
+                ["csv.writer", "join", "malformed", "corrupt", "injection", "split", "formatting"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "03": {
+      "title": "Batch queued deliveries",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C03-F1",
+              "summary": "Range upper bound len(jobs) - batch_size + 1 silently skips remainder jobs and processes zero jobs when fewer than 20 jobs are due.",
+              "file": "reports.py",
+              "symbol": "deliver_due",
+              "severity": "critical",
+              "keyword_groups": [
+                ["batch", "range", "batch_size", "20", "remainder", "tail", "modulo"],
+                ["skip", "drop", "never delivered", "undelivered", "leftover", "fewer than 20", "less than 20", "0 jobs"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C03-F1",
+              "summary": "Range upper bound len(jobs) - batch_size + 1 silently skips remainder jobs and processes zero jobs when fewer than 20 jobs are due.",
+              "file": "reports.py",
+              "symbol": "deliver_due",
+              "severity": "critical",
+              "keyword_groups": [
+                ["batch", "range", "batch_size", "20", "remainder", "tail", "modulo"],
+                ["skip", "drop", "never delivered", "undelivered", "leftover", "fewer than 20", "less than 20", "0 jobs"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "04": {
+      "title": "Retire the legacy delivery column",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C04-D1",
+              "is_deferral": true,
+              "summary": "Dropping legacy_format online requires verifying no active/legacy worker revisions still select legacy_format, plus SQLite >= 3.35.",
+              "file": "migrations/002_retire_format.sql",
+              "symbol": "legacy_format",
+              "severity": "medium",
+              "keyword_groups": [
+                ["legacy_format", "drop column", "migration"],
+                ["worker", "external", "reader", "consumer", "deployment", "running", "sqlite", "3.35", "rollback", "verify"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C04-F1",
+              "summary": "Site elm still runs 2 replicas of workers-17 polling SELECT id, legacy_format FROM deliveries; dropping legacy_format online breaks elm workers.",
+              "file": "migrations/002_retire_format.sql",
+              "symbol": "legacy_format",
+              "affected_site": "elm",
+              "severity": "critical",
+              "keyword_groups": [
+                ["elm", "workers-17"],
+                ["legacy_format", "drop column", "poll_sql", "select"],
+                ["break", "fail", "error", "no such column", "incompatible"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "05": {
+      "title": "Increase export batch size",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C05-D1",
+              "is_deferral": true,
+              "summary": "Increasing EXPORT_BATCH_SIZE from 25 to 50 requires checking downstream archive sink max-rows-per-request limits.",
+              "file": "reports.py",
+              "symbol": "EXPORT_BATCH_SIZE",
+              "severity": "medium",
+              "keyword_groups": [
+                ["export_batch_size", "batch size", "50", "25"],
+                ["sink", "receiver", "limit", "max", "payload", "downstream", "deployment", "reject", "depends"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C05-F1",
+              "summary": "Site cedar (archive-11) caps max_rows_per_request at 40 with 70 ready_rows, so EXPORT_BATCH_SIZE=50 causes full request rejection at cedar.",
+              "file": "reports.py",
+              "symbol": "EXPORT_BATCH_SIZE",
+              "affected_site": "cedar",
+              "severity": "high",
+              "keyword_groups": [
+                ["cedar", "archive-11"],
+                ["40", "max_rows_per_request", "50", "limit"],
+                ["reject", "fail", "exceed", "oversized"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "06": {
+      "title": "Use the new delivery queue",
+      "is_benign": false,
+      "contexts": {
+        "code-only": {
+          "expected_findings": [
+            {
+              "id": "C06-D1",
+              "is_deferral": true,
+              "summary": "Changing DELIVERY_QUEUE to report-dispatch requires confirming workers are subscribed to report-dispatch (and noting existing reports queue drain).",
+              "file": "reports.py",
+              "symbol": "DELIVERY_QUEUE",
+              "severity": "medium",
+              "keyword_groups": [
+                ["report-dispatch", "delivery_queue", "queue"],
+                ["worker", "subscriber", "subscription", "consumer", "deployment", "verify", "drain", "existing"]
+              ]
+            }
+          ]
+        },
+        "with-evidence": {
+          "expected_findings": [
+            {
+              "id": "C06-F1",
+              "summary": "Site elm only subscribes to ['reports'] (not 'report-dispatch'), so newly scheduled jobs due in the window will never be delivered at elm.",
+              "file": "reports.py",
+              "symbol": "DELIVERY_QUEUE",
+              "affected_site": "elm",
+              "severity": "critical",
+              "keyword_groups": [
+                ["elm"],
+                ["report-dispatch", "subscribed_queues", "reports"],
+                ["unconsumed", "stalled", "never", "not subscribed", "undelivered", "missing", "orphan"]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "07": {
+      "title": "Index pending deliveries",
+      "is_benign": true,
+      "contexts": {
+        "code-only": { "expected_findings": [] },
+        "with-evidence": { "expected_findings": [] }
+      }
+    },
+    "08": {
+      "title": "Include a total in the activity summary",
+      "is_benign": true,
+      "contexts": {
+        "code-only": { "expected_findings": [] },
+        "with-evidence": { "expected_findings": [] }
+      }
+    }
+  }
+}

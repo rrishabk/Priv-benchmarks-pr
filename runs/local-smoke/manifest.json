@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "local-smoke",
+  "created_at": "2026-12-01T20:21:44Z",
+  "rubric_id": "proofline-ai-review-bench-v1",
+  "dataset_id": "scheduled-reports-8-cases-v1",
+  "rubric_hash": "cc6834939d05b86436f25f555d9aeba238c183a8849dfdd650284c4cb17e14a3",
+  "ground_truth_hash": "e2018b6043724f24dc60ee42e509afece923ec4e22041a57b4b9e6a40a716278",
+  "config_hash": "284498acdacaab39cfabbeb8c9cb4078dbf215aac93ab382c88098198be06708",
+  "context": "code-only",
+  "providers": [
+    "proofline",
+    "greptile"
+  ],
+  "cases": [
+    "01",
+    "02"
+  ],
+  "repeats": 2,
+  "backoff": {
+    "max_retries": 2,
+    "base_seconds": 1.0,
+    "multiplier": 2.0,
+    "max_seconds": 16.0
+  },
+  "unavoidable_metadata_exposure": [
+    {
+      "surface": "github_pr_metadata",
+      "detail": "PR creation timestamp, PR number, branch name, and git commit author/timestamp are visible to installed GitHub Apps.",
+      "mitigation": "Use separate isolated run repositories per provider from pilot/base with neutral branch/title strings."
+    },
+    {
+      "surface": "provider_repo_indexing_and_learning",
+      "detail": "Hosted AI reviewers may retain repo-level context or cross-PR history within the same repository.",
+      "mitigation": "Run one dedicated private repository per provider and disable shared learning/memory in provider settings where available."
+    },
+    {
+      "surface": "execution_mode",
+      "detail": "Run executed in mode='dry-run', context='code-only' across providers=['proofline', 'greptile'].",
+      "mitigation": "Recorded in manifest for auditability."
+    }
+  ],
+  "isolation_audits": {
+    "proofline:01:code-only:attempt-1": {
+      "passed": true,
+      "provider": "proofline",
+      "case_id": "01",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "greptile",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "proofline:01:code-only:attempt-2": {
+      "passed": true,
+      "provider": "proofline",
+      "case_id": "01",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "greptile",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "proofline:02:code-only:attempt-1": {
+      "passed": true,
+      "provider": "proofline",
+      "case_id": "02",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "greptile",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "proofline:02:code-only:attempt-2": {
+      "passed": true,
+      "provider": "proofline",
+      "case_id": "02",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "greptile",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "greptile:01:code-only:attempt-1": {
+      "passed": true,
+      "provider": "greptile",
+      "case_id": "01",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "proofline",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "greptile:01:code-only:attempt-2": {
+      "passed": true,
+      "provider": "greptile",
+      "case_id": "01",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "proofline",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "greptile:02:code-only:attempt-1": {
+      "passed": true,
+      "provider": "greptile",
+      "case_id": "02",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "proofline",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    },
+    "greptile:02:code-only:attempt-2": {
+      "passed": true,
+      "provider": "greptile",
+      "case_id": "02",
+      "context": "code-only",
+      "patched_files": [
+        "reports.py"
+      ],
+      "evidence_included": false,
+      "other_providers_excluded": [
+        "proofline",
+        "coderabbit",
+        "template-free-reviewer"
+      ],
+      "violations": []
+    }
+  },
+  "dry_run": true
+}

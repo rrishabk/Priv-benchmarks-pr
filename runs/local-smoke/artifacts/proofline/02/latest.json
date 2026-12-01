@@ -1,0 +1,25 @@
+{
+  "latest_attempt": 2,
+  "status": "COMPLETED",
+  "artifact_dir": "artifacts/proofline/02/attempt_2",
+  "pr_url": "https://dry-run.local/proofline/pull/2",
+  "comment_urls": [
+    "https://dry-run.local/proofline/pull/2#discussion_r1"
+  ],
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "severity_accuracy": 1.0,
+    "exact_severity_matches": 1
+  },
+  "counts": {
+    "expected": 1,
+    "true_positives": 1,
+    "context_deferrals": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "duplicates": 0,
+    "quiet_true_negative": false
+  }
+}

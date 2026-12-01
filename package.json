@@ -1,0 +1,10 @@
+{
+  "name": "ai-review-benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Pull Request Review Benchmark harness and editorial audit dashboard",
+  "scripts": {
+    "dashboard": "node dashboard/run.mjs serve",
+    "dashboard:export": "node dashboard/run.mjs export"
+  }
+}

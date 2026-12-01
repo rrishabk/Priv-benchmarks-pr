@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "local-smoke",
+  "updated_at": "2026-12-01T20:21:45Z",
+  "status_counts": {
+    "COMPLETED": 8,
+    "QUOTA_STOP": 0,
+    "ERROR": 0,
+    "TIMEOUT": 0,
+    "UNATTEMPTED": 0
+  },
+  "provider_halted": {},
+  "attempts": {
+    "proofline:01:code-only:attempt-1": {
+      "provider": "proofline",
+      "case_id": "01",
+      "context": "code-only",
+      "attempt": 1,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/proofline/pull/1",
+      "comment_urls": [
+        "https://dry-run.local/proofline/pull/1#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/proofline/01/attempt_1",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "proofline:01:code-only:attempt-2": {
+      "provider": "proofline",
+      "case_id": "01",
+      "context": "code-only",
+      "attempt": 2,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/proofline/pull/1",
+      "comment_urls": [
+        "https://dry-run.local/proofline/pull/1#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/proofline/01/attempt_2",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "proofline:02:code-only:attempt-1": {
+      "provider": "proofline",
+      "case_id": "02",
+      "context": "code-only",
+      "attempt": 1,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/proofline/pull/2",
+      "comment_urls": [
+        "https://dry-run.local/proofline/pull/2#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/proofline/02/attempt_1",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "proofline:02:code-only:attempt-2": {
+      "provider": "proofline",
+      "case_id": "02",
+      "context": "code-only",
+      "attempt": 2,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/proofline/pull/2",
+      "comment_urls": [
+        "https://dry-run.local/proofline/pull/2#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/proofline/02/attempt_2",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "greptile:01:code-only:attempt-1": {
+      "provider": "greptile",
+      "case_id": "01",
+      "context": "code-only",
+      "attempt": 1,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/greptile/pull/1",
+      "comment_urls": [
+        "https://dry-run.local/greptile/pull/1#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/greptile/01/attempt_1",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "greptile:01:code-only:attempt-2": {
+      "provider": "greptile",
+      "case_id": "01",
+      "context": "code-only",
+      "attempt": 2,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:44Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/greptile/pull/1",
+      "comment_urls": [
+        "https://dry-run.local/greptile/pull/1#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/greptile/01/attempt_2",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "greptile:02:code-only:attempt-1": {
+      "provider": "greptile",
+      "case_id": "02",
+      "context": "code-only",
+      "attempt": 1,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:44Z",
+      "finished_at": "2026-12-01T20:21:45Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/greptile/pull/2",
+      "comment_urls": [
+        "https://dry-run.local/greptile/pull/2#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/greptile/02/attempt_1",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    },
+    "greptile:02:code-only:attempt-2": {
+      "provider": "greptile",
+      "case_id": "02",
+      "context": "code-only",
+      "attempt": 2,
+      "status": "COMPLETED",
+      "retries_used": 0,
+      "started_at": "2026-12-01T20:21:45Z",
+      "finished_at": "2026-12-01T20:21:45Z",
+      "base_commit": null,
+      "head_commit": null,
+      "pr_url": "https://dry-run.local/greptile/pull/2",
+      "comment_urls": [
+        "https://dry-run.local/greptile/pull/2#discussion_r1"
+      ],
+      "error_message": null,
+      "artifact_dir": "artifacts/greptile/02/attempt_2",
+      "score_summary": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "severity_accuracy": 1.0,
+        "exact_severity_matches": 1
+      }
+    }
+  }
+}
