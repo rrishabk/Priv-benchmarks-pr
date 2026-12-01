@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Review Benchmarks — Editorial Audit Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="kicker">PROOFLINE BENCHMARK HARNESS</span>
+        <h1>AI Pull Request Review Audit</h1>
+      </div>
+      <div class="topbar-controls">
+        <label class="control-group">
+          <span class="control-label">RUN</span>
+          <select id="run-select" class="mono-select"></select>
+        </label>
+        <div class="hash-box" id="config-lock-box">
+          <span class="control-label">LOCKED CONFIG HASH</span>
+          <code id="config-hash-val" class="mono">—</code>
+        </div>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="Dashboard views">
+      <div class="subnav-inner">
+        <button class="nav-tab is-active" data-view="overview">01 / COVERAGE &amp; LEADERBOARD</button>
+        <button class="nav-tab" data-view="inspector">02 / EVIDENCE &amp; DISPUTE INSPECTOR</button>
+        <button class="nav-tab" data-view="audit">03 / AWS DEPLOYMENT &amp; ISOLATION LOG</button>
+        <button class="nav-tab" data-view="rubric">04 / PRE-REGISTERED RUBRIC</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: COVERAGE & LEADERBOARD -->
+    <section id="view-overview" class="view is-active">
+      <div class="section-head">
+        <div>
+          <h2>Coverage-Honesty Counters</h2>
+          <p class="subtitle">Distinct denominators separated from repeat attempts and incomplete quota runs.</p>
+        </div>
+        <div id="run-meta-line" class="mono muted"></div>
+      </div>
+
+      <div id="honesty-counters" class="counter-grid"></div>
+
+      <div class="section-head spaced">
+        <div>
+          <h2>Provider × 8-Case Coverage Matrix</h2>
+          <p class="subtitle">Click any cell to open the split-pane Ground Truth vs. Raw Reviewer Evidence Inspector.</p>
+        </div>
+        <div class="legend mono">
+          <span class="tag tag-solid">[COMPLETED]</span>
+          <span class="tag">[QUOTA_STOP]</span>
+          <span class="tag">[ERROR]</span>
+          <span class="tag">[TIMEOUT]</span>
+          <span class="tag tag-muted">[UNATTEMPTED]</span>
+        </div>
+      </div>
+
+      <div id="matrix-wrap" class="table-wrap"></div>
+
+      <div class="section-head spaced">
+        <div>
+          <h2>Leaderboard &amp; Locked Rubric Metrics</h2>
+          <p class="subtitle">Computed strictly from <code>rubric.json</code>. Shared completed cases: <span id="shared-cases-inline" class="mono">—</span></p>
+        </div>
+      </div>
+
+      <div id="leaderboard-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- VIEW 2: EVIDENCE & DISPUTE INSPECTOR -->
+    <section id="view-inspector" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Evidence &amp; Dispute Inspector</h2>
+          <p class="subtitle">Split-pane verification linking pre-registered ground truth to raw reviewer payloads and URLs.</p>
+        </div>
+        <div class="inspector-selectors">
+          <label class="control-group">
+            <span class="control-label">PROVIDER</span>
+            <select id="insp-provider" class="mono-select"></select>
+          </label>
+          <label class="control-group">
+            <span class="control-label">CASE</span>
+            <select id="insp-case" class="mono-select"></select>
+          </label>
+          <div id="insp-attempt-tabs" class="attempt-tabs"></div>
+        </div>
+      </div>
+
+      <div id="inspector-banner" class="inspector-banner"></div>
+
+      <div class="split-pane">
+        <article class="pane" id="pane-left">
+          <header class="pane-head">
+            <span class="pane-title">GROUND TRUTH &amp; PATCH DIFF</span>
+            <span id="left-case-tag" class="mono muted"></span>
+          </header>
+          <div id="pane-left-body" class="pane-body"></div>
+        </article>
+
+        <article class="pane" id="pane-right">
+          <header class="pane-head">
+            <span class="pane-title">RAW REVIEWER OUTPUT &amp; VERDICT</span>
+            <span id="right-verdict-tag" class="mono"></span>
+          </header>
+          <div id="pane-right-body" class="pane-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AWS DEPLOYMENT & ISOLATION LOG -->
+    <section id="view-audit" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Live AWS Deployment Receipts</h2>
+          <p class="subtitle">End-to-end trace from Git commit SHA → GitHub Actions workflow run → live Lambda response.</p>
+        </div>
+      </div>
+      <div id="aws-receipts-wrap"></div>
+
+      <div class="section-head spaced">
+        <div>
+          <h2>Unavoidable Metadata Exposure Ledger</h2>
+          <p class="subtitle">Platform and repository surfaces recorded in the run manifest.</p>
+        </div>
+      </div>
+      <div id="exposure-wrap" class="table-wrap"></div>
+
+      <div class="section-head spaced">
+        <div>
+          <h2>Per-(Provider, Case) Isolation Verification Log</h2>
+          <p class="subtitle">Pre-run audits confirming zero answer keys, ground-truth notes, or cross-provider leakage.</p>
+        </div>
+      </div>
+      <div id="isolation-log-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- VIEW 4: PRE-REGISTERED RUBRIC -->
+    <section id="view-rubric" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Pre-Registered Scoring Rubric</h2>
+          <p class="subtitle">Locked rule specification hashed before execution.</p>
+        </div>
+      </div>
+      <div id="rubric-spec-wrap"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

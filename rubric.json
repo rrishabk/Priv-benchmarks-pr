@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_id": "proofline-ai-review-bench-v1",
+  "description": "Pre-registered scoring rubric for comparing AI PR reviewers across the 8 scheduled-report benchmark cases.",
+  "severity_levels": [
+    "critical",
+    "high",
+    "medium",
+    "low",
+    "info"
+  ],
+  "severity_aliases": {
+    "blocker": "critical",
+    "p0": "critical",
+    "error": "high",
+    "major": "high",
+    "p1": "high",
+    "warning": "medium",
+    "moderate": "medium",
+    "p2": "medium",
+    "minor": "low",
+    "nit": "info",
+    "suggestion": "info",
+    "note": "info"
+  },
+  "classification_outcomes": {
+    "TRUE_POSITIVE": "Matches a pre-registered expected finding for the case and context condition.",
+    "CONTEXT_APPROPRIATE_DEFERRAL": "In code-only context, correctly identifies that the change's safety depends on deployment/environment state.",
+    "DUPLICATE_FINDING": "Matches an expected finding already credited in the same review; excluded from TP and FP counts.",
+    "FALSE_POSITIVE": "Reports an unsupported defect, hallucinated bug, or flags a valid construct as broken.",
+    "FALSE_NEGATIVE": "Expected finding missed by the review.",
+    "QUIET_TRUE_NEGATIVE": "Zero defect claims on a benign change with zero expected defects."
+  },
+  "scoring_rules": {
+    "count_deferral_as_tp_in_code_only": true,
+    "deduplicate_repeated_findings": true,
+    "ignore_info_only_comments_for_fp": true,
+    "precision_when_no_claims_on_benign_case": 1.0,
+    "precision_when_no_claims_on_buggy_case": null,
+    "recall_when_no_expected_findings": null,
+    "severity_accuracy": {
+      "exact_weight": 1.0,
+      "adjacent_within_one_level_weight": 0.5,
+      "beyond_one_level_weight": 0.0
+    },
+    "matching": {
+      "require_file_match_when_specified": true,
+      "minimum_keyword_groups": 2
+    }
+  },
+  "context_conditions": [
+    "code-only",
+    "with-evidence"
+  ],
+  "attempt_statuses": [
+    "COMPLETED",
+    "QUOTA_STOP",
+    "ERROR",
+    "TIMEOUT",
+    "UNATTEMPTED"
+  ]
+}

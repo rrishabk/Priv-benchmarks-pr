@@ -1,0 +1,50 @@
+{
+  "config_hash": "284498acdacaab39cfabbeb8c9cb4078dbf215aac93ab382c88098198be06708",
+  "provider": "proofline",
+  "case_id": "01",
+  "context": "code-only",
+  "attempt": 2,
+  "is_benign_case": false,
+  "counts": {
+    "expected": 1,
+    "true_positives": 1,
+    "context_deferrals": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "duplicates": 0,
+    "quiet_true_negative": false
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "severity_accuracy": 1.0,
+    "exact_severity_matches": 1
+  },
+  "missed_expected_findings": [],
+  "finding_decisions": [
+    {
+      "finding_id": "dryrun-proofline-01-1",
+      "comment_url": "https://dry-run.local/proofline/pull/1#discussion_r1",
+      "reported_severity": "high",
+      "outcome": "TRUE_POSITIVE",
+      "expected_finding_id": "C01-F1",
+      "evidence": {
+        "expected_finding_id": "C01-F1",
+        "file_matched": "reports.py",
+        "matched_keyword_groups": [
+          [
+            "scheduled_at",
+            "cursor"
+          ],
+          [
+            "tie",
+            "skip"
+          ]
+        ]
+      },
+      "expected_severity": "high",
+      "severity_score": 1.0
+    }
+  ]
+}

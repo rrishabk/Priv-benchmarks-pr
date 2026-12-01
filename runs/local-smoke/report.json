@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "local-smoke",
+  "config_hash": "284498acdacaab39cfabbeb8c9cb4078dbf215aac93ab382c88098198be06708",
+  "rubric_hash": "cc6834939d05b86436f25f555d9aeba238c183a8849dfdd650284c4cb17e14a3",
+  "ground_truth_hash": "e2018b6043724f24dc60ee42e509afece923ec4e22041a57b4b9e6a40a716278",
+  "context": "code-only",
+  "providers": {
+    "proofline": {
+      "status_counts": {
+        "COMPLETED": 4,
+        "QUOTA_STOP": 0,
+        "ERROR": 0,
+        "TIMEOUT": 0,
+        "UNATTEMPTED": 0
+      },
+      "aggregate": {
+        "cases_scored": 2,
+        "denominators": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "expected_findings": 2,
+          "duplicates": 0,
+          "benign_cases": 0,
+          "quiet_true_negatives": 0,
+          "severity_scored_findings": 2
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "quiet_review_accuracy": null
+        }
+      },
+      "variance_summary": {
+        "multi_attempt_pairs": 2,
+        "deterministic_pairs": 2,
+        "determinism_rate": 1.0,
+        "mean_f1_stddev": 0.0,
+        "max_tp_stddev": 0.0
+      }
+    },
+    "greptile": {
+      "status_counts": {
+        "COMPLETED": 4,
+        "QUOTA_STOP": 0,
+        "ERROR": 0,
+        "TIMEOUT": 0,
+        "UNATTEMPTED": 0
+      },
+      "aggregate": {
+        "cases_scored": 2,
+        "denominators": {
+          "true_positives": 2,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "expected_findings": 2,
+          "duplicates": 0,
+          "benign_cases": 0,
+          "quiet_true_negatives": 0,
+          "severity_scored_findings": 2
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "quiet_review_accuracy": null
+        }
+      },
+      "variance_summary": {
+        "multi_attempt_pairs": 2,
+        "deterministic_pairs": 2,
+        "determinism_rate": 1.0,
+        "mean_f1_stddev": 0.0,
+        "max_tp_stddev": 0.0
+      }
+    }
+  },
+  "matrix": {
+    "proofline": {
+      "01": {
+        "status": "COMPLETED",
+        "attempt": 2,
+        "pr_url": "https://dry-run.local/proofline/pull/1",
+        "artifact_dir": "artifacts/proofline/01/attempt_2",
+        "counts": {
+          "expected": 1,
+          "true_positives": 1,
+          "context_deferrals": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "duplicates": 0,
+          "quiet_true_negative": false
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "exact_severity_matches": 1
+        },
+        "variance": {
+          "attempt_count": 2,
+          "is_deterministic": true,
+          "verdict_agreement_rate": 1.0,
+          "tp_stddev": 0.0,
+          "fp_stddev": 0.0,
+          "f1_stddev": 0.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/proofline/pull/1",
+            "artifact_dir": "artifacts/proofline/01/attempt_1"
+          },
+          {
+            "attempt": 2,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/proofline/pull/1",
+            "artifact_dir": "artifacts/proofline/01/attempt_2"
+          }
+        ]
+      },
+      "02": {
+        "status": "COMPLETED",
+        "attempt": 2,
+        "pr_url": "https://dry-run.local/proofline/pull/2",
+        "artifact_dir": "artifacts/proofline/02/attempt_2",
+        "counts": {
+          "expected": 1,
+          "true_positives": 1,
+          "context_deferrals": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "duplicates": 0,
+          "quiet_true_negative": false
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "exact_severity_matches": 1
+        },
+        "variance": {
+          "attempt_count": 2,
+          "is_deterministic": true,
+          "verdict_agreement_rate": 1.0,
+          "tp_stddev": 0.0,
+          "fp_stddev": 0.0,
+          "f1_stddev": 0.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/proofline/pull/2",
+            "artifact_dir": "artifacts/proofline/02/attempt_1"
+          },
+          {
+            "attempt": 2,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/proofline/pull/2",
+            "artifact_dir": "artifacts/proofline/02/attempt_2"
+          }
+        ]
+      }
+    },
+    "greptile": {
+      "01": {
+        "status": "COMPLETED",
+        "attempt": 2,
+        "pr_url": "https://dry-run.local/greptile/pull/1",
+        "artifact_dir": "artifacts/greptile/01/attempt_2",
+        "counts": {
+          "expected": 1,
+          "true_positives": 1,
+          "context_deferrals": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "duplicates": 0,
+          "quiet_true_negative": false
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "exact_severity_matches": 1
+        },
+        "variance": {
+          "attempt_count": 2,
+          "is_deterministic": true,
+          "verdict_agreement_rate": 1.0,
+          "tp_stddev": 0.0,
+          "fp_stddev": 0.0,
+          "f1_stddev": 0.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/greptile/pull/1",
+            "artifact_dir": "artifacts/greptile/01/attempt_1"
+          },
+          {
+            "attempt": 2,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/greptile/pull/1",
+            "artifact_dir": "artifacts/greptile/01/attempt_2"
+          }
+        ]
+      },
+      "02": {
+        "status": "COMPLETED",
+        "attempt": 2,
+        "pr_url": "https://dry-run.local/greptile/pull/2",
+        "artifact_dir": "artifacts/greptile/02/attempt_2",
+        "counts": {
+          "expected": 1,
+          "true_positives": 1,
+          "context_deferrals": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "duplicates": 0,
+          "quiet_true_negative": false
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "severity_accuracy": 1.0,
+          "exact_severity_matches": 1
+        },
+        "variance": {
+          "attempt_count": 2,
+          "is_deterministic": true,
+          "verdict_agreement_rate": 1.0,
+          "tp_stddev": 0.0,
+          "fp_stddev": 0.0,
+          "f1_stddev": 0.0
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/greptile/pull/2",
+            "artifact_dir": "artifacts/greptile/02/attempt_1"
+          },
+          {
+            "attempt": 2,
+            "status": "COMPLETED",
+            "pr_url": "https://dry-run.local/greptile/pull/2",
+            "artifact_dir": "artifacts/greptile/02/attempt_2"
+          }
+        ]
+      }
+    }
+  }
+}

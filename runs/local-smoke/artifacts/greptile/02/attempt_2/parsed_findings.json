@@ -1,0 +1,26 @@
+{
+  "provider": "greptile",
+  "case_id": "02",
+  "context": "code-only",
+  "attempt": 2,
+  "model_or_plan": "greptile-pr-reviewer (dry-run)",
+  "pr_url": "https://dry-run.local/greptile/pull/2",
+  "review_url": "https://dry-run.local/greptile/pull/2#pullrequestreview-1",
+  "comment_urls": [
+    "https://dry-run.local/greptile/pull/2#discussion_r1"
+  ],
+  "summary_text": "Dry-run smoke output for greptile case 02.",
+  "findings": [
+    {
+      "finding_id": "dryrun-greptile-02-1",
+      "title": "[DRY-RUN] Replacing csv.writer with naive comma join breaks CSV escaping/quoting when repo",
+      "body": "[DRY-RUN] Simulated finding on reports.py: Replacing csv.writer with naive comma join breaks CSV escaping/quoting when report names contain commas, quotes, or newlines. (csv csv.writer)",
+      "file": "reports.py",
+      "line": 1,
+      "severity": "high",
+      "is_defect_claim": true,
+      "comment_url": "https://dry-run.local/greptile/pull/2#discussion_r1",
+      "raw_comment_id": "dryrun-1"
+    }
+  ]
+}

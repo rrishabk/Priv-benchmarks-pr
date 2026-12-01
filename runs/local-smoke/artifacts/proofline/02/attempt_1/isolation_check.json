@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "provider": "proofline",
+  "case_id": "02",
+  "context": "code-only",
+  "patched_files": [
+    "reports.py"
+  ],
+  "evidence_included": false,
+  "other_providers_excluded": [
+    "greptile",
+    "coderabbit",
+    "template-free-reviewer"
+  ],
+  "violations": []
+}
